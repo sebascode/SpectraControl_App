@@ -146,6 +146,7 @@
   "settings.syncTargetEmpty": "Sin Entertainment areas — créalas en la app Hue Sync",
   "settings.rememberMonitor": "Recordar último monitor conectado",
   "settings.breakOthersOnStart": "Romper otras sincronizaciones al iniciar",
+  "settings.resyncMonitor": "Re-elegir monitor (resync)",
   "settings.breakOthersNow": "Detener sincronizaciones de otras apps ahora",
   "settings.speed": "Velocidad:",
   "settings.entertainment": "Entertainment",
@@ -169,6 +170,7 @@
   "sync.stopped": "Detenido",
   "sync.running": "Sincronizando",
 
+  "toasts.monitorResync": "Elige el monitor en el diálogo del sistema (aparece al iniciar la sync si no está activa)",
   "toasts.searchingBridge": "Buscando bridge en la red...",
   "toasts.bridgeFound": "Bridge encontrado: {ip}",
   "toasts.bridgeNotFound": "No se encontró ningún bridge",
