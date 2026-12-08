@@ -91,6 +91,14 @@
   </branding>
 
   <releases>
+    <release version="0.6.4" date="2026-12-08">
+      <description>
+        <p>New:</p>
+        <ul>
+          <li>"Choose monitor again (resync)" button in Screen Sync settings: forgets the remembered monitor and shows the system picker again, useful with multiple monitors.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.6.3" date="2026-11-03">
       <description>
         <p>Fixes:</p>
