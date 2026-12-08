@@ -15,4 +15,7 @@ ignore = [
   # glib: unsound VariantStrIter. The affected iterators are not used by this
   # project; the crate comes in through tauri/wry's GTK bindings.
   "RUSTSEC-2024-0429",
+  # chrono: unmaintained, no vulnerability. Locked only as an optional feature
+  # of serde_with (via tauri-utils); `cargo tree` shows nothing builds it.
+  "RUSTSEC-2026-0543",
 ]
