@@ -721,6 +721,17 @@ fn set_remember_monitor(on: bool, state: tauri::State<'_, RememberMonitor>) {
     }
 }
 
+// "Re-elegir monitor": cierra la sesión del portal y borra el restore token.
+// Si hay sync corriendo, el próximo sample_screen_regions renegocia y el
+// portal vuelve a mostrar el diálogo de monitor; si no, lo mostrará al
+// iniciar la próxima sync. Útil con varios monitores cuando el token quedó
+// apuntando al que no era.
+#[tauri::command]
+async fn reset_screen_capture() {
+    reset_capture(capture_state(), true).await;
+    info!("[capture] resync pedido por el usuario — se volverá a elegir monitor");
+}
+
 // Referencias a los items del menú del tray para poder reescribir sus labels
 // cuando el frontend cambia de idioma (los strings de Rust no pasan por el
 // helper i18n del frontend).
@@ -1060,6 +1071,7 @@ fn main() {
             get_start_minimized,
             set_start_minimized,
             set_remember_monitor,
+            reset_screen_capture,
             write_text_file,
             notifications::notify_native,
             confirm_quit,

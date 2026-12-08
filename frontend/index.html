@@ -2409,6 +2409,19 @@
                         <span class="toggle-track"></span>
                     </span>
                 </label>
+                <button
+                    class="btn btn-ghost"
+                    style="
+                        width: 100%;
+                        font-size: 0.75rem;
+                        padding: 7px;
+                        margin: 4px 0 6px;
+                    "
+                    onclick="resyncMonitor()"
+                    data-i18n="settings.resyncMonitor"
+                >
+                    Re-elegir monitor (resync)
+                </button>
                 <label
                     class="settings-row"
                     style="padding: 0"
@@ -6918,6 +6931,20 @@
             function setRememberMonitor(on) {
                 localStorage.setItem(REMEMBER_MONITOR_KEY, on ? "1" : "0");
                 pushRememberMonitorToRust();
+            }
+
+            // Handler del botón "Re-elegir monitor": Rust cierra la captura y
+            // borra el restore token. Con sync activo el loop de muestreo
+            // renegocia enseguida y el portal muestra el diálogo de monitor.
+            async function resyncMonitor() {
+                const invoke = window.__TAURI__?.core?.invoke;
+                if (!invoke) return;
+                try {
+                    await invoke("reset_screen_capture");
+                    toast(t("toasts.monitorResync"), "info", 3500);
+                } catch (e) {
+                    console.warn("[settings] reset_screen_capture falló", e);
+                }
             }
 
             // Handler del botón "Detener sincronizaciones de otras apps ahora".
